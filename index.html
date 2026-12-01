@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαστήριο PROMETHEE II</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="dash-root">
+<div class="esg lang-el lab-wrap" id="lab">
+  <header class="esg-head" id="lab-top">
+    <div>
+      <h1 class="esg-title"><span class="t-el" lang="el">Εργαστήριο PROMETHEE II</span><span class="t-en" lang="en">PROMETHEE II lab</span></h1>
+      <p class="esg-sub"><span class="t-el" lang="el">Κατάταξη CRITIC–PROMETHEE II των NBG, Eurobank, Alpha Bank και Piraeus Bank. Βάλε ή βγάλε κριτήρια, πρόσθεσε νέα ή ανέβασε δικό σου αρχείο, άλλαξε συναρτήσεις, κατώφλια και βάρη: η κατάταξη και η Monte Carlo ξαναϋπολογίζονται εδώ, στη σελίδα.</span><span class="t-en" lang="en">CRITIC–PROMETHEE II ranking of NBG, Eurobank, Alpha Bank and Piraeus Bank. Switch criteria in or out, add new ones or upload your own file, change functions, thresholds and weights: the ranking and the Monte Carlo are recomputed here, in the page.</span></p>
+    </div>
+    <div class="esg-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="el" aria-pressed="true">EL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="lab-lead">
+    <section class="esg-card" id="card-controls">
+      <div class="esg-controls">
+        <label for="lab-case"><span class="t-el" lang="el">Δεδομένα</span><span class="t-en" lang="en">Data</span></label>
+        <select class="dash-select" id="lab-case" data-draw="case" data-source="criteria" aria-label="Data"></select>
+        <button type="button" class="esg-chip lab-btn" id="lab-reset"><span class="t-el" lang="el">↺ Επαναφορά</span><span class="t-en" lang="en">↺ Reset</span></button>
+        <button type="button" class="esg-chip lab-btn" id="lab-drop" hidden><span class="t-el" lang="el">× Αφαίρεση αρχείου</span><span class="t-en" lang="en">× Remove file</span></button>
+      </div>
+      <div class="esg-controls">
+        <span class="esg-chip lab-main lab-filebtn"><span class="t-el" lang="el">Ανέβασμα Excel / CSV</span><span class="t-en" lang="en">Upload Excel / CSV</span><input type="file" id="lab-file" accept=".xlsx,.csv,.tsv,.txt" aria-label="Upload Excel or CSV"></span>
+        <button type="button" class="esg-chip lab-btn" id="lab-paste-toggle" aria-expanded="false"><span class="t-el" lang="el">Επικόλληση από Excel</span><span class="t-en" lang="en">Paste from Excel</span></button>
+        <button type="button" class="esg-chip lab-btn" id="lab-export" hidden><span class="t-el" lang="el">Πρότυπο κριτηρίων (.xlsx)</span><span class="t-en" lang="en">Criteria template (.xlsx)</span></button>
+        <button type="button" class="esg-chip lab-btn" id="lab-export-model" hidden><span class="t-el" lang="el">Λήψη μοντέλου</span><span class="t-en" lang="en">Download model</span></button>
+        <button type="button" class="esg-chip lab-btn" id="lab-copy"><span class="t-el" lang="el">Αντιγραφή πίνακα</span><span class="t-en" lang="en">Copy table</span></button>
+      </div>
+      <div class="lab-paste" id="lab-paste-box" hidden>
+        <textarea id="lab-paste" aria-label="Pasted rows" placeholder="code · name · unit · direction · NBG · Eurobank · Alpha Bank · Piraeus Bank"></textarea>
+        <div class="esg-controls"><button type="button" class="esg-chip lab-main" id="lab-paste-read"><span class="t-el" lang="el">Διάβασε τις γραμμές</span><span class="t-en" lang="en">Read the rows</span></button></div>
+      </div>
+      <div class="lab-report empty" data-draw="report" aria-live="polite"></div>
+      <p class="esg-note"><span class="t-el" lang="el">Το αρχείο χρειάζεται μία γραμμή ανά κριτήριο με στήλες code, name, unit, direction (max ή min) και μία στήλη για κάθε τράπεζα· προαιρετικά function, q, p, s, include, weight. Το «Πρότυπο κριτηρίων» δίνει έτοιμο πρότυπο με τα τρέχοντα κριτήρια, για να το ξανανεβάσεις. Η «Λήψη μοντέλου» δίνει όλο το μοντέλο του τρέχοντος σεναρίου: μεθοδολογία PROMETHEE και CRITIC, και εφαρμογή Monte Carlo, σε φύλλα Excel με τύπους. Το αρχείο που ανεβάζεις μένει μόνο στον δικό σου browser.</span><span class="t-en" lang="en">The file needs one row per criterion with columns code, name, unit, direction (max or min) and one column per bank; optionally function, q, p, s, include, weight. "Criteria template" gives a ready template with the current criteria, to upload again. "Download model" gives the whole model of the current case: the PROMETHEE and CRITIC methodology, and the Monte Carlo application, as Excel sheets with formulas. A file you upload stays in your own browser only.</span></p>
+      <div class="esg-controls">
+        <label for="lab-fn-all"><span class="t-el" lang="el">Συνάρτηση για όλα</span><span class="t-en" lang="en">Function for all</span></label>
+        <select class="dash-select" id="lab-fn-all" aria-label="Preference function for all criteria">
+          <option value="1">Type I — Usual</option>
+          <option value="2">Type II — U-shape (q)</option>
+          <option value="3">Type III — V-shape (p)</option>
+          <option value="4">Type IV — Level (q, p)</option>
+          <option value="5" selected>Type V — Linear (q, p) · workbook</option>
+          <option value="6">Type VI — Gaussian (s)</option>
+        </select>
+        <button type="button" class="esg-chip lab-btn" id="lab-fn-apply"><span class="t-el" lang="el">Εφαρμογή σε όλα</span><span class="t-en" lang="en">Apply to all</span></button>
+      </div>
+      <div class="esg-controls" role="group" aria-label="Weights">
+        <span class="esg-note"><span class="t-el" lang="el">Βάρη:</span><span class="t-en" lang="en">Weights:</span></span>
+        <button type="button" class="esg-chip" data-wmode="critic" aria-pressed="true">CRITIC</button>
+        <button type="button" class="esg-chip" data-wmode="equal" aria-pressed="false"><span class="t-el" lang="el">Ίσα</span><span class="t-en" lang="en">Equal</span></button>
+        <button type="button" class="esg-chip" data-wmode="manual" aria-pressed="false"><span class="t-el" lang="el">Χειροκίνητα</span><span class="t-en" lang="en">Manual</span></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="esg-card" id="card-criteria">
+    <h3><span class="t-el" lang="el">Κριτήρια</span><span class="t-en" lang="en">Criteria</span></h3>
+    <p class="esg-note"><span class="t-el" lang="el">Το κουτάκι βάζει ή βγάζει ένα κριτήριο· στο CRITIC τα βάρη ξαναϋπολογίζονται από τα κριτήρια που μένουν μέσα. Πάτησε τον κωδικό (▸) για την εξίσωση, το γράφημα και τις τιμές των τραπεζών· στο γράφημα σύρε τα q, p ή s. Το ↑/↓ αλλάζει την κατεύθυνση. Όταν αλλάζεις ένα βάρος, τα υπόλοιπα προσαρμόζονται αναλογικά ώστε το άθροισμα να μένει 1. Το d είναι η διαφορά δύο τραπεζών στο κριτήριο, θετικό όταν η πρώτη είναι καλύτερη.</span><span class="t-en" lang="en">The checkbox switches a criterion in or out; with CRITIC the weights are recomputed from the criteria left in. Click the code (▸) for the equation, the plot and the banks' values; drag q, p or s on the plot. ↑/↓ flips the direction. When you change one weight, the others rescale proportionally so the total stays 1. d is the difference between two banks on the criterion, positive when the first is better.</span></p>
+    <div class="lab-strip" data-draw="strip" aria-label="Current ranking"></div>
+    <div class="esg-scroll" data-source="criteria matrix">
+      <table class="esg-table lab-table" id="lab-editor-table">
+        <thead><tr>
+          <th class="c"><span class="t-el" lang="el">Μέσα</span><span class="t-en" lang="en">In</span></th>
+          <th class="l">Code</th><th class="l">KPI</th><th class="c">↑↓</th>
+          <th class="l"><span class="t-el" lang="el">Συνάρτηση</span><span class="t-en" lang="en">Function</span></th>
+          <th>q</th><th>p</th><th>s</th><th>σ</th>
+          <th><span class="t-el" lang="el">Βάρος</span><span class="t-en" lang="en">Weight</span></th>
+          <th></th>
+        </tr></thead>
+        <tbody data-draw="editor"></tbody>
+      </table>
+    </div>
+    <form class="lab-add" id="lab-add" autocomplete="off">
+      <label><span class="t-el" lang="el">Διάσταση</span><span class="t-en" lang="en">Dimension</span><select id="lab-a-dim" data-draw="dim" aria-label="Dimension"></select></label>
+      <button type="button" class="esg-chip lab-btn" id="lab-nd-del" hidden><span class="t-el" lang="el">× Αφαίρεση διάστασης</span><span class="t-en" lang="en">× Remove dimension</span></button>
+      <label><span class="t-el" lang="el">Κωδικός (αυτόματα)</span><span class="t-en" lang="en">Code (automatic)</span><input class="lab-in lab-code" id="lab-a-code" maxlength="12"></label>
+      <label><span class="t-el" lang="el">Όνομα</span><span class="t-en" lang="en">Name</span><input class="lab-in lab-wide" id="lab-a-name" maxlength="120" required></label>
+      <label><span class="t-el" lang="el">Μονάδα</span><span class="t-en" lang="en">Unit</span><input class="lab-in lab-code" id="lab-a-unit" maxlength="24"></label>
+      <label>↑↓<select id="lab-a-dir"><option value="max">↑ max</option><option value="min">↓ min</option></select></label>
+      <label>NBG<input class="lab-in" id="lab-a-v0" inputmode="decimal" required></label>
+      <label>Eurobank<input class="lab-in" id="lab-a-v1" inputmode="decimal" required></label>
+      <label>Alpha Bank<input class="lab-in" id="lab-a-v2" inputmode="decimal" required></label>
+      <label>Piraeus Bank<input class="lab-in" id="lab-a-v3" inputmode="decimal" required></label>
+      <button type="submit" class="esg-chip lab-main"><span class="t-el" lang="el">+ Νέο κριτήριο</span><span class="t-en" lang="en">+ New criterion</span></button>
+    </form>
+    <div class="lab-add lab-newdim" id="lab-newdim" role="group" aria-label="New dimension" hidden>
+      <label><span class="t-el" lang="el">Πρόθεμα κωδικού (λατινικά)</span><span class="t-en" lang="en">Code prefix (Latin letters)</span><input class="lab-in lab-code" id="lab-nd-pre" maxlength="6" autocapitalize="off" autocomplete="off"></label>
+      <label><span class="t-el" lang="el">Όνομα διάστασης</span><span class="t-en" lang="en">Dimension name</span><input class="lab-in lab-wide" id="lab-nd-name" maxlength="40" autocomplete="off"></label>
+      <button type="button" class="esg-chip lab-main" id="lab-nd-add"><span class="t-el" lang="el">Πρόσθεσε τη διάσταση</span><span class="t-en" lang="en">Add the dimension</span></button>
+      <button type="button" class="esg-chip lab-btn" id="lab-nd-cancel"><span class="t-el" lang="el">Άκυρο</span><span class="t-en" lang="en">Cancel</span></button>
+    </div>
+    <p class="esg-note" data-draw="add-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="esg-card" id="card-result">
+    <h3><span class="t-el" lang="el">Κατάταξη με τις ρυθμίσεις σου</span><span class="t-en" lang="en">Ranking with your settings</span></h3>
+    <p class="lab-big"><span class="t-el" lang="el">Πρώτη η <span data-draw="lead-bank" class="dash-skeleton">—</span> (Φ = <span data-draw="lead-phi" class="dash-skeleton">—</span>)</span><span class="t-en" lang="en"><span data-draw="lead-bank" class="dash-skeleton">—</span> ranks first (Φ = <span data-draw="lead-phi" class="dash-skeleton">—</span>)</span></p>
+    <div class="esg-scroll" data-source="criteria matrix ranking">
+      <table class="esg-table" id="lab-result-table">
+        <thead><tr>
+          <th><span class="t-el" lang="el">Θέση</span><span class="t-en" lang="en">Rank</span></th>
+          <th class="l"><span class="t-el" lang="el">Τράπεζα</span><span class="t-en" lang="en">Bank</span></th>
+          <th>Φ+</th><th>Φ−</th><th>Φ</th>
+          <th id="lab-wb-col">Workbook</th>
+        </tr></thead>
+        <tbody data-draw="result"></tbody>
+      </table>
+    </div>
+    <p class="esg-note" data-draw="status">—</p>
+  </section>
+
+  <section class="esg-card" id="card-mc">
+    <h3><span class="t-el" lang="el">Monte Carlo στα κατώφλια</span><span class="t-en" lang="en">Monte Carlo on the thresholds</span></h3>
+    <div class="esg-controls">
+      <label for="lab-mc-mode"><span class="t-el" lang="el">Τι αλλάζει</span><span class="t-en" lang="en">What varies</span></label>
+      <select class="dash-select" id="lab-mc-mode" aria-label="Monte Carlo mode">
+        <option value="workbook" selected>q, p as in the workbook (σ-based)</option>
+        <option value="around">q, p, s ± X% around my values</option>
+      </select>
+      <label for="lab-runs"><span class="t-el" lang="el">Εκτελέσεις</span><span class="t-en" lang="en">Runs</span></label>
+      <input class="lab-in" id="lab-runs" type="number" min="100" max="100000" step="1000" value="10000">
+      <label for="lab-seed">Seed</label>
+      <input class="lab-in" id="lab-seed" type="number" min="1" step="1" value="1">
+    </div>
+    <div class="esg-controls" id="lab-mc-wb">
+      <label for="lab-a"><span class="t-el" lang="el">Ελάχ. q (μερίδιο σ)</span><span class="t-en" lang="en">Min q (share of σ)</span></label>
+      <input class="lab-in" id="lab-a" type="number" min="0" max="1" step="0.01" value="0.05">
+      <label for="lab-b"><span class="t-el" lang="el">Ελάχ. κενό p−q (μερίδιο 2σ−q)</span><span class="t-en" lang="en">Min p−q gap (share of 2σ−q)</span></label>
+      <input class="lab-in" id="lab-b" type="number" min="0" max="1" step="0.01" value="0.05">
+    </div>
+    <div class="esg-controls" id="lab-mc-around" hidden>
+      <label for="lab-x">± X (%)</label>
+      <input class="lab-in" id="lab-x" type="number" min="0" max="100" step="5" value="25">
+    </div>
+    <p class="esg-note"><span class="t-el" lang="el">Όπως το workbook: σε κάθε εκτέλεση q = (a + (1−a)·U)·σ και p = q + (b + (1−b)·U′)·(2σ − q), με U, U′ ομοιόμορφα στο [0, 1]. Τα βάρη, οι συναρτήσεις, το s και τα κριτήρια που είναι μέσα μένουν όπως τα έχεις ορίσει. Το «± X%» είναι πρόσθετη επιλογή, όχι μέθοδος του workbook (αν βγει p &lt; q, ανταλλάσσονται).</span><span class="t-en" lang="en">As in the workbook: each run draws q = (a + (1−a)·U)·σ and p = q + (b + (1−b)·U′)·(2σ − q), with U, U′ uniform on [0, 1]. Weights, functions, s and the criteria switched in stay as you set them. "± X%" is an extra option, not the workbook's method (if p &lt; q they are swapped).</span></p>
+    <div class="esg-controls">
+      <button type="button" class="esg-chip lab-main" id="lab-run"><span class="t-el" lang="el">▶ Εκτέλεση Monte Carlo</span><span class="t-en" lang="en">▶ Run Monte Carlo</span></button>
+    </div>
+    <div class="lab-mcgrid">
+      <div>
+        <div class="esg-chart" data-draw="mc-chart" data-source="criteria matrix montecarlo"></div>
+        <div class="esg-legend" id="lab-mc-legend">
+          <span><i class="esg-sw" data-sw="0"></i><span class="t-el" lang="el">1η</span><span class="t-en" lang="en">1st</span></span><span><i class="esg-sw" data-sw="1"></i><span class="t-el" lang="el">2η</span><span class="t-en" lang="en">2nd</span></span><span><i class="esg-sw" data-sw="2"></i><span class="t-el" lang="el">3η</span><span class="t-en" lang="en">3rd</span></span><span><i class="esg-sw" data-sw="3"></i><span class="t-el" lang="el">4η</span><span class="t-en" lang="en">4th</span></span>
+        </div>
+      </div>
+      <div>
+        <div class="esg-scroll">
+          <table class="esg-table" id="lab-mc-table">
+            <thead><tr>
+              <th class="l"><span class="t-el" lang="el">Τράπεζα</span><span class="t-en" lang="en">Bank</span></th>
+              <th class="c"><span class="t-el" lang="el">1η</span><span class="t-en" lang="en">1st</span></th><th class="c"><span class="t-el" lang="el">2η</span><span class="t-en" lang="en">2nd</span></th><th class="c"><span class="t-el" lang="el">3η</span><span class="t-en" lang="en">3rd</span></th><th class="c"><span class="t-el" lang="el">4η</span><span class="t-en" lang="en">4th</span></th>
+              <th><span class="t-el" lang="el">Μέση θέση</span><span class="t-en" lang="en">Mean rank</span></th>
+              <th><span class="t-el" lang="el">1η στο workbook</span><span class="t-en" lang="en">1st in workbook</span></th>
+            </tr></thead>
+            <tbody data-draw="mc-body"></tbody>
+          </table>
+        </div>
+        <div class="esg-legend" id="lab-heat-legend" hidden><span class="t-el" lang="el">Χάρτης θερμότητας, μερίδιο εκτελέσεων στη θέση:</span><span class="t-en" lang="en">Heat map, share of runs in the place:</span><span>0%</span><i class="lab-heat-scale" id="lab-heat-scale"></i><span>100%</span></div>
+      </div>
+    </div>
+    <p class="esg-note" data-draw="mc-note">—</p>
+  </section>
+
+  <details class="esg-details" id="lab-method">
+    <summary><span class="t-el" lang="el">Μέθοδος και πηγές</span><span class="t-en" lang="en">Method and sources</span></summary>
+    <ul class="t-el" lang="el">
+      <li>Δεδομένα των σεναρίων: το workbook (φύλλα Decision tables και Flows). Οι αρχικές τιμές q και p είναι αυτές του φύλλου Decision tables, που στο workbook προκύπτουν από μία κλήρωση RAND().</li>
+      <li>CRITIC: κάθε κριτήριο κανονικοποιείται min–max στις τέσσερις τράπεζες (αντεστραμμένο για ↓), C<sub>j</sub> = σ<sub>j</sub> · Σ<sub>k</sub>(1 − r<sub>jk</sub>), w<sub>j</sub> = C<sub>j</sub> / ΣC. Με τα κριτήρια του workbook δίνει τα βάρη του φύλλου Flows (διαφορά κάτω από 10<sup>−15</sup>). Κριτήριο με ίδιες τιμές σε όλες τις τράπεζες (σ = 0) παίρνει βάρος 0 και μένει έξω από τις συσχετίσεις.</li>
+      <li>PROMETHEE II: Φ = (ΣΦ⁺ − ΣΦ⁻)/(n − 1) με τις έξι συναρτήσεις προτίμησης των Brans και Vincke. Ίση Φ δίνει ίδια θέση.</li>
+      <li>Σύμβαση της σελίδας, όχι του workbook: νέο κριτήριο, ή κριτήριο από αρχείο χωρίς q και p, ξεκινά από τη μέση τιμή του κανόνα κλήρωσης του workbook, q = 0,525·σ και p = q + 0,525·(2σ − q), και s = σ.</li>
+      <li>Το σενάριο Uniform (volatile) έχει στο workbook Monte Carlo που αλλάζει και τα δεδομένα και τα βάρη, οπότε δεν συγκρίνεται με τη Monte Carlo εδώ.</li>
+    </ul>
+    <ul class="t-en" lang="en">
+      <li>Case data: the workbook (Decision tables and Flows sheets). The starting q and p are those of the Decision tables sheet, which in the workbook come from one RAND() draw.</li>
+      <li>CRITIC: each criterion is min–max normalised across the four banks (reversed for ↓), C<sub>j</sub> = σ<sub>j</sub> · Σ<sub>k</sub>(1 − r<sub>jk</sub>), w<sub>j</sub> = C<sub>j</sub> / ΣC. With the workbook's criteria it gives the Flows sheet weights (difference below 10<sup>−15</sup>). A criterion with the same value for every bank (σ = 0) gets weight 0 and is left out of the correlations.</li>
+      <li>PROMETHEE II: Φ = (ΣΦ⁺ − ΣΦ⁻)/(n − 1) with Brans and Vincke's six preference functions. Equal Φ gives the same rank.</li>
+      <li>Page convention, not the workbook's: a new criterion, or one from a file without q and p, starts at the mean of the workbook's draw rule, q = 0.525·σ and p = q + 0.525·(2σ − q), and s = σ.</li>
+      <li>The Uniform (volatile) case has a workbook Monte Carlo that also redraws the data and the weights, so it is not comparable with the Monte Carlo here.</li>
+    </ul>
+  </details>
+</div>
+<script src="vendor/d3.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/lab-io.js"></script>
+<script src="js/lab-model.js"></script>
+<script src="js/lab.js"></script>
+</div>
+</body>
+</html>
